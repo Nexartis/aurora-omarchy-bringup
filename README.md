@@ -1,5 +1,7 @@
 # Aurora Silicon → Omarchy Bring-Up & Hardware Qualification Kit
 
+> [Interactive Showcase](https://nexartis.github.io/aurora-omarchy-bringup/) · [Nexartis Open Source](https://nexartis.github.io/)
+
 A zero-dependency bring-up and hardware verification toolkit for bringing up new Apple Silicon Macs (M4/M5 and future generations) from Aurora ALARM to Omarchy Linux, collecting structured receipts across a shared macOS ↔ Linux ExFAT bridge partition (`OMARCHY-BRG`).
 
 Battle-tested end-to-end on MacBook Pro 14-inch (M5 Pro, `Mac17,9`, `apple,j714s`, `T6050`).
