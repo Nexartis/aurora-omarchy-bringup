@@ -1,0 +1,222 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#090b10" />
+		<title>Aurora Silicon → Omarchy Bring-Up &amp; Qualification Kit</title>
+		<meta
+			name="description"
+			content="Zero-dependency MIT toolkit for bringing up Apple Silicon Macs (M4/M5/M5 Pro) from Aurora ALARM to Omarchy Linux with fail-closed speaker protection, GPU/sleep/Touch ID checks, and sanitized hardware receipts."
+		/>
+		<meta property="og:title" content="Aurora Silicon → Omarchy Bring-Up Kit" />
+		<meta
+			property="og:description"
+			content="Bare-metal Omarchy Linux bring-up and fail-closed hardware qualification for Apple Silicon Macs."
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://nexartis.github.io/aurora-omarchy-bringup/" />
+		<link rel="stylesheet" href="./styles.css" />
+	</head>
+	<body>
+		<a class="sr-only" href="#main">Skip to content</a>
+
+		<header class="nav">
+			<div class="container nav__inner">
+				<a class="nav__brand" href="./">
+					<span>aurora-omarchy-bringup</span>
+				</a>
+
+				<nav class="nav__links" aria-label="Primary">
+					<a href="#pipeline">7-Stage Pipeline</a>
+					<a href="#safety">Safety Gates</a>
+					<a href="#quickstart">Quickstart</a>
+					<a href="https://nexartis.github.io/" target="_blank" rel="noopener noreferrer">Nexartis OSS ↗</a>
+				</nav>
+
+				<a
+					class="btn btn--secondary btn--sm"
+					href="https://github.com/Nexartis/aurora-omarchy-bringup"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					GitHub ↗
+				</a>
+			</div>
+		</header>
+
+		<main id="main">
+			<section class="hero">
+				<div class="container hero__grid">
+					<div>
+						<div class="meta-row">
+							<span class="badge badge--emerald">MIT · Zero Dependencies</span>
+							<span class="meta-note">Battle-Tested on M5 Pro (Mac17,9 · j714s)</span>
+						</div>
+						<h1 class="hero__title">Bare-metal Omarchy on Apple Silicon, verified safely.</h1>
+						<p class="hero__lead">
+							Bring up new Apple Silicon Macs (M4/M5/M5 Pro and newer) from Aurora ALARM to Omarchy Linux before official installer support lands — collecting structured hardware receipts across an ExFAT macOS ↔ Linux bridge with fail-closed speaker protection.
+						</p>
+						<div class="hero__ctas">
+							<a class="btn btn--primary" href="#quickstart">Run the Bring-Up TUI</a>
+							<a class="btn btn--secondary" href="#pipeline">Inspect 7 Stages</a>
+							<a
+								class="btn btn--secondary"
+								href="https://nexartis.ai/open-source#silicon-ledger"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								Kernel PR Ledger ↗
+							</a>
+						</div>
+					</div>
+
+					<div class="hero__media-card">
+						<img
+							src="./assets/aurora-bringup-hero.webp"
+							alt="Precision anodized Apple Silicon hardware profile alongside acoustic calibration telemetry"
+							width="1600"
+							height="900"
+						/>
+						<div class="hero__media-caption">
+							<span>MacBook Pro 14" M5 Pro · T6050 · 18 CPUs · OMARCHY-BRG ExFAT Bridge</span>
+							<span class="meta-note">Bash + Python3 Stdlib</span>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="pipeline">
+				<div class="container">
+					<div class="section__head">
+						<div>
+							<h2 class="section__title">Seven-stage hardware bring-up &amp; qualification pipeline</h2>
+							<p class="section__lead">
+								Every step works interactively via <code>sudo ./run.sh</code> or deterministically as standalone CLI scripts producing markdown/JSON receipts.
+							</p>
+						</div>
+					</div>
+
+					<div class="pipeline-grid" role="tablist" aria-label="Qualification stages">
+						<button type="button" class="stage-btn is-active" role="tab" aria-selected="true" data-stage="01">
+							<span>01</span>
+							<strong>ALARM Baseline</strong>
+						</button>
+						<button type="button" class="stage-btn" role="tab" aria-selected="false" data-stage="02">
+							<span>02</span>
+							<strong>Live Layering</strong>
+						</button>
+						<button type="button" class="stage-btn" role="tab" aria-selected="false" data-stage="03">
+							<span>03</span>
+							<strong>Limine Takeover</strong>
+						</button>
+						<button type="button" class="stage-btn" role="tab" aria-selected="false" data-stage="04">
+							<span>04</span>
+							<strong>Audio &amp; 3-Ch Mic</strong>
+						</button>
+						<button type="button" class="stage-btn" role="tab" aria-selected="false" data-stage="05">
+							<span>05</span>
+							<strong>Boot &amp; Peripherals</strong>
+						</button>
+						<button type="button" class="stage-btn" role="tab" aria-selected="false" data-stage="06">
+							<span>06</span>
+							<strong>GPU, Sleep &amp; Touch ID</strong>
+						</button>
+						<button type="button" class="stage-btn" role="tab" aria-selected="false" data-stage="07">
+							<span>07</span>
+							<strong>420s Speaker Ladder</strong>
+						</button>
+					</div>
+
+					<div class="stage-detail" id="stage-detail">
+						<div class="stage-detail__top">
+							<code id="stage-file">scripts/01-collect-alarm-baseline.sh</code>
+							<span class="badge" id="stage-tag">Stage 01</span>
+						</div>
+						<h3 class="card__title" id="stage-title">Capture bare-metal Aurora ALARM baseline receipt</h3>
+						<p class="card__desc" id="stage-desc">
+							Inventories CPU core counts, devicetree compatible IDs (e.g., apple,j714s / T6050), ALSA/amp bindings, and partition UUIDs across the shared OMARCHY-BRG ExFAT partition before modifying the OS.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="safety">
+				<div class="container">
+					<div class="section__head">
+						<div>
+							<h2 class="section__title">Fail-closed speaker &amp; bootloader safety</h2>
+							<p class="section__lead">
+								Bare-metal Mac laptop bring-up carries real hardware risk. Every dangerous operation is gated by explicit invariant checks and automatic rollback traps.
+							</p>
+						</div>
+					</div>
+
+					<div class="grid-3">
+						<article class="card">
+							<span class="card__num">Hard Gate 01</span>
+							<h3 class="card__title"><code>speakerguardd v2</code> Ownership</h3>
+							<p class="card__desc">
+								<code>07-speakerguardd-ladder.sh</code> hard-aborts unless <code>speakerguardd-v2.service</code> is active, <code>/run/speakerguardd-graph/speakerguardd-owns-speakers</code> exists, and every amp's <code>Amp Fault Status</code> reads <code>0,0,0</code> across the 420s ladder (including 270s <code>SIGKILL</code> supervisor failover verification).
+							</p>
+						</article>
+
+						<article class="card">
+							<span class="card__num">Hard Gate 02</span>
+							<h3 class="card__title">Limine UKI Rollback Trap</h3>
+							<p class="card__desc">
+								<code>03-limine-takeover-safe.sh</code> snapshots <code>/boot/efi/Aurora/limine/state</code> and installs an <code>EXIT</code> trap so interrupted ESP writes automatically restore the previous known-good boot state.
+							</p>
+						</article>
+
+						<article class="card">
+							<span class="card__num">Hard Gate 03</span>
+							<h3 class="card__title">Public-Safe Receipt Sanitizer</h3>
+							<p class="card__desc">
+								<code>scripts/sanitize-receipt.py</code> strips hostnames, private IPv4/IPv6 addresses, MAC addresses, Wi-Fi SSIDs, and serial/ECID strings before receipts are published or attached to upstream PRs.
+							</p>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<section class="section" id="quickstart">
+				<div class="container split-2">
+					<div>
+						<h2 class="section__title">Deterministic CLI &amp; test suite</h2>
+						<p class="section__lead">
+							Zero third-party Python packages or shell build steps required. Verified by 7 unit tests covering the 3-channel mic analyzer, <code>speakerguardd</code> CSV gate analyzer, and receipt sanitizer.
+						</p>
+					</div>
+
+					<div class="code-card">
+						<div class="code-card__head">
+							<span>Run interactive TUI or unit checks</span>
+							<button type="button" class="text-btn" data-copy-target="aurora-cli">Copy</button>
+						</div>
+						<pre id="aurora-cli"><code>sudo ./run.sh                          # interactive TUI
+sudo ./run.sh triage                   # 1-screen diagnostics
+python3 ./scripts/sanitize-receipt.py receipt.md -o receipt-public.md
+python3 -m unittest discover -s tests -v && bash -n run.sh scripts/*.sh</code></pre>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer">
+			<div class="container footer__inner">
+				<p>
+					aurora-omarchy-bringup — MIT open source by <a href="https://nexartis.com" target="_blank" rel="noopener noreferrer">Nexartis LLC</a>.
+				</p>
+				<div class="footer__links">
+					<a href="https://github.com/Nexartis/aurora-omarchy-bringup" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+					<a href="https://nexartis.ai/open-source#silicon-ledger" target="_blank" rel="noopener noreferrer">Apple Silicon PRs ↗</a>
+					<a href="https://nexartis.github.io/" target="_blank" rel="noopener noreferrer">All 6 Showcases ↗</a>
+				</div>
+			</div>
+		</footer>
+
+		<script src="./app.js" defer></script>
+	</body>
+</html>
